@@ -1,0 +1,58 @@
+# Redrob Hackathon - Submission Metadata
+# Replace TODO contact, GitHub, and sandbox fields before portal upload.
+
+team_name: "redrob-wild-ranker"
+
+primary_contact:
+  name: "TODO"
+  email: "TODO"
+  phone: "TODO"
+
+team_members:
+  - name: "TODO"
+    email: "TODO"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/Ishanb747/redrob"
+sandbox_link: "TODO"
+
+reproduce_command: "python3 rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local macOS arm64"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.14.4"
+  os: "Darwin 25.2.0 arm64"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "ChatGPT / Codex"
+
+ai_usage_summary: |
+  Used ChatGPT / Codex to inspect the challenge bundle, implement and debug the
+  deterministic ranker, generate the methodology deck, and validate the output.
+  The ranking code itself makes no LLM or network calls and does not send
+  candidate data to an external API.
+
+methodology_summary: |
+  Deterministic recruiter-style ranker for the Senior AI Engineer founding-team
+  JD. The model scores current and historical title fit, career-history evidence
+  for production retrieval/ranking/recommendation systems, trusted skill depth
+  using proficiency/duration/endorsement/assessment signals, 5-9 year seniority
+  fit, product-company ownership, India and relocation logistics, and Redrob
+  behavioral availability. A penalty layer down-ranks AI keyword stuffing,
+  unsupported skills, consulting-only histories, research-only patterns, stale
+  profiles, invalid salary ranges, implausible skill durations, and experience
+  inconsistencies. Runtime is around 20 seconds locally for 100K candidates on
+  CPU with no network.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
